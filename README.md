@@ -1,0 +1,8 @@
+# Pong Game made in Godot engine
+ A classic table tennis simulation in 2D with two paddles, ball physics, scoring system and local multiplayer. ⁠
+
+## Technical
+Built with CharacterBody2D for paddles, collision detection, score tracking with UI labels
+
+
+## Ejemplo
