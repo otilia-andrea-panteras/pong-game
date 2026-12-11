@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://dn6p54be3eij0"]
+
+[ext_resource type="PackedScene" uid="uid://bqvhtn1o5jyay" path="res://prefabs/paddle.tscn" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://bx4nocg0yyjbi" path="res://ball.gd" id="2_e2o6t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kplns"]
+size = Vector2(1200, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m1ui7"]
+size = Vector2(16, 16)
+
+[node name="Root" type="Control" unique_id=618657980]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="." unique_id=1039301417]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0024308278, 7.52043e-09, 0.06633354, 1)
+metadata/_edit_lock_ = true
+
+[node name="MiddleLine" type="ColorRect" parent="." unique_id=1947945555]
+custom_minimum_size = Vector2(2, 0)
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TopWall" type="StaticBody2D" parent="." unique_id=134995593]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopWall" unique_id=628063258]
+position = Vector2(576, 0)
+shape = SubResource("RectangleShape2D_kplns")
+
+[node name="Polygon2D" type="Polygon2D" parent="TopWall" unique_id=186228178]
+polygon = PackedVector2Array(-24, -10, 1176, -10, 1176, 10, -24, 10)
+
+[node name="BottomWall" type="StaticBody2D" parent="." unique_id=1377094936]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomWall" unique_id=100233955]
+position = Vector2(576, 648)
+shape = SubResource("RectangleShape2D_kplns")
+
+[node name="Polygon2D" type="Polygon2D" parent="BottomWall" unique_id=516992475]
+position = Vector2(0, 648)
+polygon = PackedVector2Array(-24, -10, 1176, -10, 1176, 10, -24, 10)
+
+[node name="Paddle-0" parent="." unique_id=1812743909 node_paths=PackedStringArray("score_label") instance=ExtResource("1_80nbo")]
+position = Vector2(70, 324)
+score_label = NodePath("../HBoxContainer/Score-0")
+
+[node name="Paddle-1" parent="." unique_id=1910737441 node_paths=PackedStringArray("score_label") instance=ExtResource("1_80nbo")]
+position = Vector2(1088, 324)
+player_id = 1
+score_label = NodePath("../HBoxContainer/Score-1")
+
+[node name="Ball" type="CharacterBody2D" parent="." unique_id=1738060940 node_paths=PackedStringArray("paddle_0", "paddle_1")]
+position = Vector2(267, 368)
+script = ExtResource("2_e2o6t")
+paddle_0 = NodePath("../Paddle-0")
+paddle_1 = NodePath("../Paddle-1")
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="Ball" unique_id=1242337492]
+rect = Rect2(-8, -8, 16, 16)
+enable_node_path = NodePath("../..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ball" unique_id=842879559]
+shape = SubResource("RectangleShape2D_m1ui7")
+metadata/_edit_lock_ = true
+
+[node name="Polygon2D" type="Polygon2D" parent="Ball" unique_id=1381056922]
+polygon = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+metadata/_edit_lock_ = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1160744170]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 35.0
+offset_bottom = 58.0
+grow_horizontal = 2
+
+[node name="Score-0" type="Label" parent="HBoxContainer" unique_id=119067344]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 32
+text = "00"
+horizontal_alignment = 1
+
+[node name="Score-1" type="Label" parent="HBoxContainer" unique_id=1001709667]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 32
+text = "00"
+horizontal_alignment = 1
+
+[connection signal="screen_exited" from="Ball/VisibleOnScreenEnabler2D" to="Ball" method="_on_screen_exited"]

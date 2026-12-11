@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bqvhtn1o5jyay"]
+
+[ext_resource type="Script" uid="uid://dvrenykm6q18p" path="res://paddle.gd" id="1_q73f6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hh1wi"]
+size = Vector2(16, 64)
+
+[node name="Paddle" type="CharacterBody2D" unique_id=1812743909]
+motion_mode = 1
+script = ExtResource("1_q73f6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1291998378]
+shape = SubResource("RectangleShape2D_hh1wi")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1697160481]
+polygon = PackedVector2Array(-8, -32, 8, -32, 8, 32, -8, 32)
+uv = PackedVector2Array(-8, -32, 8, -32, 8, 32, -8, 32)
