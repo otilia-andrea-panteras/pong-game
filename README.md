@@ -5,4 +5,7 @@
 Built with CharacterBody2D for paddles, collision detection, score tracking with UI labels
 
 
-## Ejemplo
+## Screenshot
+<p align="center">
+  <img src="img/screenshot.png" alt="Screenshot de Pong" width="600">
+</p>   
